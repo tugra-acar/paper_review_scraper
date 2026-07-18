@@ -1,0 +1,26 @@
+# personal/instance settings (see local_settings.example.py)
+local_settings.py
+
+# Google OAuth secrets
+credentials.json
+token.json
+
+# Selenium's persistent Chrome profile — cookies, sessions, institutional logins
+chrome-profile/
+
+# downloaded paper PDFs (large, copyrighted, and regenerable)
+pdfs/
+
+# runtime state, caches, logs
+state/state.json
+state/cache/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# macOS
+.DS_Store
