@@ -5,8 +5,7 @@ content, without waiting hours for a real paperreview.ai review.
 Usage: python3 test_docs_sheet.py
 """
 import config
-import google_docs_api
-import google_sheet_api
+from pipeline import google_docs_api, google_sheet_api
 
 DUMMY_TITLE = "TEST_shortname_delete_me"
 DUMMY_BODY = (

@@ -5,9 +5,9 @@ deduped against everything already in state.json, with ShortNames assigned.
 import random
 
 import config
-import shortname
-import state
-from sources import bogazici_faculty, openalex
+
+from . import shortname, state
+from .sources import bogazici_faculty, openalex
 
 _MAX_PER_PROFESSOR_PER_BATCH = 3
 

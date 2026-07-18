@@ -10,7 +10,8 @@ from datetime import date
 import requests
 
 import config
-from sources import pdf_fetch
+
+from . import pdf_fetch
 
 _BASE = "https://api.openalex.org"
 _HEADERS = {"User-Agent": f"paper-review-automation (mailto:{config.OPENALEX_MAILTO})"}

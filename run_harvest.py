@@ -16,7 +16,7 @@ import sys
 import time
 
 import config
-import state
+from pipeline import state
 from run_submit import _session_is_dead
 
 
@@ -33,9 +33,7 @@ def _setup_logging():
 
 
 def harvest_once(driver):
-    import google_docs_api
-    import google_sheet_api
-    import harvest_review
+    from pipeline import google_docs_api, google_sheet_api, harvest_review
 
     log = logging.getLogger(__name__)
     pending = state.pending_records()
@@ -75,7 +73,7 @@ def harvest_once(driver):
 
 
 def main(once, headless):
-    import browser
+    from pipeline import browser
 
     log = logging.getLogger(__name__)
     driver = browser.make_driver(headless=headless)

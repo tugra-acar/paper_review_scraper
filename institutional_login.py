@@ -5,11 +5,11 @@ Chrome profile so you can click through "Institutional Login" → Boğaziçi
 Üniversitesi → kimlik.boun.edu.tr yourself. The resulting session cookies
 are saved in the same chrome-profile/ used everywhere else, so later
 automated runs (including headless) can reuse them via
-sources/pdf_fetch.py's download_via_browser() fallback.
+pipeline/sources/pdf_fetch.py's download_via_browser() fallback.
 
 Usage: python3 institutional_login.py
 """
-import browser
+from pipeline import browser
 
 PUBLISHERS = [
     ("ACM Digital Library", "https://dl.acm.org/"),

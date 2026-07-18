@@ -5,8 +5,8 @@ headless ones via orchestrator.py/launchd) reuses this same profile/cookies.
 
 Usage: python3 first_login.py
 """
-import browser
 import config
+from pipeline import browser
 
 if __name__ == "__main__":
     driver = browser.make_driver(headless=False)

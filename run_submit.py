@@ -15,9 +15,8 @@ import time
 from selenium.common.exceptions import InvalidSessionIdException, WebDriverException
 
 import config
-import paper_selection
-import state
-from sources import pdf_fetch
+from pipeline import paper_selection, state
+from pipeline.sources import pdf_fetch
 
 
 def _session_is_dead(exc):
@@ -76,7 +75,7 @@ def _fetch_pdf(driver, p, log):
 
 def submit_batch_with_driver(driver, papers):
     """Submits `papers` using an already-created driver. Returns (submitted, stopped_early)."""
-    import submit_review
+    from pipeline import submit_review
 
     log = logging.getLogger(__name__)
     consecutive_failures = 0
@@ -128,7 +127,7 @@ def submit_batch_with_driver(driver, papers):
 
 
 def run(target, headless):
-    import browser
+    from pipeline import browser
 
     log = logging.getLogger(__name__)
     papers = paper_selection.select_nightly_batch(target)

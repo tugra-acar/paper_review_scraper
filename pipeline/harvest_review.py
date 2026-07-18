@@ -10,7 +10,7 @@ floor is just a backstop.
 from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.by import By
 
-from browser import dump_debug, wait_for
+from .browser import dump_debug, wait_for
 
 _PENDING_PHRASES = [
     "loading your review",

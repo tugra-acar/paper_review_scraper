@@ -11,11 +11,10 @@ import logging
 import sys
 import time
 
-import browser
 import config
-import paper_selection
 import run_harvest
 import run_submit
+from pipeline import browser, paper_selection
 
 SUBMIT_CHUNK = 10  # papers submitted per interleave round
 

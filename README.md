@@ -11,8 +11,24 @@ biriktirmek için.
 paper'ları (yazar bazlı) ve 6 domain'in (Communication Networking, AI,
 Mathematics, Physics, Material Science, Chemistry) highly-cited + ara sıra
 düşük atıflı paper'ları (konu bazlı, OpenAlex üzerinden). Bu seçim mantığı
-`config.py`/`paper_selection.py`'de — istenirse tamamen farklı bir paper
-havuzuna kolayca uyarlanabilir.
+`config.py`/`pipeline/paper_selection.py`'de — istenirse tamamen farklı bir
+paper havuzuna kolayca uyarlanabilir.
+
+## Proje yapısı
+
+```
+config.py, local_settings.py     kök seviyede — her yerden import edilir
+run_submit.py, run_harvest.py,   çalıştırılan entrypoint'ler (kök seviyede)
+orchestrator.py, first_login.py,
+institutional_login.py,
+google_auth.py, test_docs_sheet.py
+pipeline/                        çekirdek kütüphane kodu
+    browser.py, state.py, shortname.py, paper_selection.py,
+    submit_review.py, harvest_review.py,
+    google_docs_api.py, google_sheet_api.py
+    sources/                     paper keşfi + PDF indirme entegrasyonları
+        openalex.py, bogazici_faculty.py, pdf_fetch.py
+```
 
 ## Nasıl çalışıyor
 
@@ -95,7 +111,7 @@ sonraki (headless dahil) çalıştırmalar aynı oturumu kullanır.
 
 OpenAlex bazı paper'ları "açık erişim" diye işaretliyor ama gerçek yayıncı
 (ACM, APS, Elsevier...) programatik istekleri 401/403 ile engelliyor.
-`sources/pdf_fetch.py` önce düz `requests` dener, 401/403 alırsa aynı kalıcı
+`pipeline/sources/pdf_fetch.py` önce düz `requests` dener, 401/403 alırsa aynı kalıcı
 Chrome profili üzerinden gerçek bir sekmeyle tekrar dener — eğer o profilde
 ilgili yayıncıya kurumsal (Shibboleth/SAML) giriş yapılmışsa bu genelde hem
 bot-engelini hem paywall'ı aşar.

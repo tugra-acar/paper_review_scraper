@@ -16,7 +16,8 @@ from selenium.common.exceptions import NoSuchElementException, TimeoutException
 from selenium.webdriver.common.by import By
 
 import config
-from browser import dump_debug, wait_for
+
+from .browser import dump_debug, wait_for
 
 
 class RateLimitExceeded(Exception):
