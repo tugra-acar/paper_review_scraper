@@ -1,11 +1,18 @@
 # paper-review-automation
 
-Boğaziçi CmpE hocalarının ve 6 domain'in (Communication Networking, AI,
-Mathematics, Physics, Material Science, Chemistry) highly-cited (+ ara sıra
-düşük atıflı) paper'larını bulur, [paperreview.ai](https://paperreview.ai)
-(Stanford Agentic Reviewer) üzerinden AI review'e sokar, gelen review'i bir
-Google Doc'a (dar margin) kopyalar, ve sonucu bir Google Sheet'e satır olarak
-kaydeder.
+Akademik paper'ları toplu şekilde bulup bir AI paper-review agent'ından
+([paperreview.ai](https://paperreview.ai), Stanford Agentic Reviewer)
+geçiren ve sonucu kalıcı olarak arşivleyen bir toplu veri toplama pipeline'ı
+— bir review agent'ı gerçek, çeşitli paper'larla besleyip çıktısını
+(review metni + orijinal paper meta verisi) bir Google Doc + Sheet arşivinde
+biriktirmek için.
+
+Şu anki config, adayları iki kaynaktan seçiyor: Boğaziçi CmpE hocalarının
+paper'ları (yazar bazlı) ve 6 domain'in (Communication Networking, AI,
+Mathematics, Physics, Material Science, Chemistry) highly-cited + ara sıra
+düşük atıflı paper'ları (konu bazlı, OpenAlex üzerinden). Bu seçim mantığı
+`config.py`/`paper_selection.py`'de — istenirse tamamen farklı bir paper
+havuzuna kolayca uyarlanabilir.
 
 ## Nasıl çalışıyor
 
